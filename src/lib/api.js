@@ -1,7 +1,7 @@
 import axios from 'axios';
 
 // Production server URL (direct)
-const DEFAULT_URL = 'https://maplead-server.vercel.app/api';
+const DEFAULT_URL = 'https://interraderserver.vercel.app/api';
 const RAW_URL = process.env.NEXT_PUBLIC_API_URL;
 const PRODUCTION_API_URL = (RAW_URL && RAW_URL !== 'undefined' && RAW_URL !== 'null' && RAW_URL.trim()) ? RAW_URL.trim() : DEFAULT_URL;
 
@@ -14,7 +14,7 @@ export const getApiUrl = () => {
   if (typeof window !== 'undefined') {
     const saved = localStorage.getItem('custom_api_url');
     if (saved && saved.trim()) {
-      if (saved.includes('server-nine-kappa-43') || saved.includes('/api/proxy')) {
+      if (saved.includes('server-nine-kappa-43') || saved.includes('maplead-server') || saved.includes('/api/proxy')) {
         localStorage.removeItem('custom_api_url');
       } else {
         return saved.trim();

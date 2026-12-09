@@ -21,13 +21,14 @@ export const jobsApi = {
     return data;
   },
 
-  async getAll({ page = 1, limit = 20, search = '', status = '', jobType = '', workMode = '', companyId = '', sort = '' } = {}) {
+  async getAll({ page = 1, limit = 20, search = '', status = '', jobType = '', workMode = '', companyId = '', category = '', sort = '' } = {}) {
     const params = new URLSearchParams({ page, limit });
     if (search) params.set('search', search);
     if (status) params.set('status', status);
     if (jobType) params.set('jobType', jobType);
     if (workMode) params.set('workMode', workMode);
     if (companyId) params.set('companyId', companyId);
+    if (category) params.set('category', category);
     if (sort) params.set('sort', sort);
     const { data } = await API.get(`/jobs?${params}`);
     return data;
